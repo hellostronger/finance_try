@@ -1,0 +1,87 @@
+# 沪深300成分股配置
+# 数据来源：中证指数公司官网
+
+# 股票池列表
+# 格式：股票代码 + 股票名称
+stocks:
+  # 金融板块
+  - code: "600519"
+    name: "贵州茅台"
+    sector: "消费"
+
+  - code: "601318"
+    name: "中国平安"
+    sector: "金融"
+
+  - code: "600036"
+    name: "招商银行"
+    sector: "金融"
+
+  - code: "601166"
+    name: "兴业银行"
+    sector: "金融"
+
+  - code: "601398"
+    name: "工商银行"
+    sector: "金融"
+
+  - code: "601288"
+    name: "农业银行"
+    sector: "金融"
+
+  - code: "601939"
+    name: "建设银行"
+    sector: "金融"
+
+  - code: "601988"
+    name: "中国银行"
+    sector: "金融"
+
+  - code: "600030"
+    name: "中信证券"
+    sector: "金融"
+
+  - code: "601211"
+    name: "国泰君安"
+    sector: "金融"
+
+  # 科技板块
+  - code: "000858"
+    name: "五粮液"
+    sector: "消费"
+
+  - code: "000333"
+    name: "美的集团"
+    sector: "消费"
+
+  - code: "000651"
+    name: "格力电器"
+    sector: "消费"
+
+  - code: "600276"
+    name: "恒瑞医药"
+    sector: "医药"
+
+  - code: "000001"
+    name: "平安银行"
+    sector: "金融"
+
+# 注意：这里只列出了部分代表性股票
+# 完整沪深300列表请在运行时通过akshare获取
+# akshare.index_stock_cons_weight_csindex(index='000300')
+
+# 配置说明
+config:
+  # 是否动态获取完整沪深300列表
+  dynamic_fetch: true
+
+  # 指数代码
+  index_code: "000300"
+
+  # 过滤条件
+  filters:
+    # 上市时间要求（至少上市1年）
+    min_listing_days: 365
+
+    # 最小市值要求
+    min_market_cap: 10000000000  # 10亿

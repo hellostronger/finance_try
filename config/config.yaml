@@ -1,0 +1,137 @@
+# A股财报公告日股价预测系统配置文件
+# 请根据实际情况修改配置
+
+# ==================== 数据配置 ====================
+data:
+  # 数据时间范围
+  start_date: "2018-01-01"
+  end_date: "2024-12-31"
+
+  # 股票池配置文件路径
+  stocks_pool: "config/stocks_pool.yaml"
+
+  # 数据存储路径
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  cache_path: "data/cache"
+
+  # 时间窗口配置
+  lookback_days: 30  # 财报公告前观察窗口天数
+
+  # 目标变量阈值（涨跌判断）
+  price_threshold: 0.03  # 3%涨跌阈值
+
+# ==================== 特征配置 ====================
+features:
+  # 基本面指标配置
+  fundamental:
+    enabled: true
+    indicators:
+      - "roe"           # 净资产收益率
+      - "roa"           # 总资产收益率
+      - "net_profit_margin"  # 净利率
+      - "gross_profit_margin"  # 毛利率
+      - "revenue_growth"  # 营收增长率
+      - "profit_growth"  # 净利润增长率
+      - "pe_ratio"      # 市盈率
+      - "pb_ratio"      # 市净率
+      - "ps_ratio"      # 销率
+      - "current_ratio"  # 流动比率
+      - "quick_ratio"   # 速动比率
+      - "debt_ratio"    # 资产负债率
+      - "cash_flow_ratio"  # 经营现金流/净利润
+      - "eps"           # 每股收益
+      - "bps"           # 每股净资产
+
+  # 技术指标配置
+  technical:
+    enabled: true
+    indicators:
+      - "adjusted_close"  # 调整收盘价
+      - "momentum_5d"     # 5日动量
+      - "momentum_10d"    # 10日动量
+
+  # 情绪指标配置
+  sentiment:
+    enabled: true
+    use_llm: true
+    news_days_before: 30  # 获取公告前多少天的新闻
+
+# ==================== LLM配置 ====================
+llm:
+  # LLM API配置（用于情绪分析）
+  # 请填入您的实际API配置
+  api_url: ""  # 例如: "https://api.deepseek.com/v1/chat/completions"
+  api_key: ""  # 请填入您的API Key
+  model: ""    # 例如: "deepseek-chat"
+
+  # API调用参数
+  temperature: 0.1
+  max_tokens: 100
+
+  # 缓存配置
+  cache_enabled: true
+  cache_file: "data/cache/sentiment_cache.json"
+
+# ==================== 模型配置 ====================
+model:
+  # LSTM配置
+  lstm:
+    hidden_dim: 64
+    num_layers: 2
+    dropout: 0.5
+    bidirectional: false
+
+  # Transformer配置
+  transformer:
+    num_encoder_layers: 2
+    num_attention_heads: 4
+    feedforward_dim: 256
+    dropout: 0.5
+
+  # 逻辑回归基线配置
+  baseline:
+    solver: "lbfgs"
+    max_iter: 1000
+
+  # 训练配置
+  training:
+    batch_size: 8
+    learning_rate: 5e-5
+    epochs: 15
+    early_stopping_patience: 5
+    validation_split: 0.2
+
+  # 类别权重（处理不平衡）
+  class_weights:
+    up: 1.5
+    down: 1.5
+    neutral: 1.0
+
+# ==================== 回测配置 ====================
+backtest:
+  # 回测时间范围（默认使用全部数据）
+  start_date: null
+  end_date: null
+
+  # 交易成本
+  commission_rate: 0.0003  # 万三佣金
+  slippage_rate: 0.001     # 1%滑点
+
+  # 涨跌停限制
+  limit_up_threshold: 0.10  # 10%涨停
+  limit_down_threshold: 0.10  # 10%跌停
+
+  # 资金配置
+  initial_capital: 100000  # 初始资金10万
+
+# ==================== 日志配置 ====================
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+
+# ==================== 其他配置 ====================
+misc:
+  random_seed: 42
+  num_workers: 4
